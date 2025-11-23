@@ -1,0 +1,28 @@
+{
+  "name": "@breaze/root",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Breaze BNPL - Buy-Now-Pay-Later on Bitcoin Cash",
+  "workspaces": [
+    "contracts",
+    "app"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "dev:contracts": "npm run --workspace=@breaze/contracts dev",
+    "dev:app": "npm run --workspace=@breaze/app dev",
+    "dev": "concurrently \"npm run dev:contracts\" \"npm run dev:app\"",
+    "clean": "rm -rf contracts/dist contracts/build app/dist app/build app/.next",
+    "compile:contracts": "npm run compile:contracts --workspace=@breaze/contracts",
+    "test:contracts": "npm run test --workspace=@breaze/contracts",
+    "fund": "npm run fund --workspace=@breaze/contracts"
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "mainnet-js": "^2.7.31"
+  }
+}

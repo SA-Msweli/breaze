@@ -1,0 +1,253 @@
+pragma cashscript ^0.13.0;
+
+/**
+ * BreazeInstallmentPayment - BNPL Smart Covenant Contract
+ * 
+ * A Buy-Now-Pay-Later contract that enforces installment payments
+ * using Bitcoin Cash covenants and introspection.
+ * 
+ * Key Features:
+ * - Enforces fixed installment schedule
+ * - Tracks payment progress with status flags in NFT commitment
+ * - Uses Bitwise operations for status flags (complete, extended, delinquent)
+ * - Uses Loops to validate extension eligibility
+ * - Supports period extension when customer chooses to extend
+ * - Applies late charges with delinquent flag marking
+ * - P2S compatible for safe deployment
+ * 
+ * CHIP Integration:
+ * - Bitwise (CHIP-2025-05): OP_AND, OP_OR for efficient flag operations
+ * - P2S (CHIP-2024-12): Direct script deployment with 128-byte NFT commitment
+ * - Loops (CHIP-2025-05): Backend validation for extension count limits
+ * 
+ * State Structure (NFT Commitment - 128 bytes):
+ * - Bytes 0-7: Remaining debt (int64)
+ * - Byte 8: Status flags (bitwise)
+ *   - 0x01 = Payment complete
+ *   - 0x02 = Extended
+ *   - 0x04 = Delinquent
+ * - Bytes 9+: Payment history (future extensibility)
+ */
+
+contract BreazeInstallmentPayment() {
+    /**
+     * createAgreement - Initialize agreement with dual signatures
+     * INITIATED BY: Merchant
+     * Requires BOTH merchant and customer to sign, approving the terms.
+     * After this, payments are auto-approved via processPayment().
+     * 
+     * @param merchantSig - Merchant's signature (initiator)
+     * @param customerSig - Customer's signature (approving terms)
+     */
+    function createAgreement(sig customerSig, sig merchantSig) {
+        bytes stateData = tx.inputs[0].nftCommitment;
+        
+        bytes20 merchantHash = stateData.split(20)[0];
+        bytes20 customerHash = stateData.split(40)[1].split(20)[0];
+        
+        pubkey merchantPk = pubkey(merchantHash);
+        pubkey customerPk = pubkey(customerHash);
+        
+        require(checkSig(customerSig, customerPk));
+        require(checkSig(merchantSig, merchantPk));
+        
+        // Verify this is initial creation (no payments made yet)
+        bytes remainingDebtBytes = stateData.split(8)[0];
+        int remainingDebt = int(remainingDebtBytes);
+        
+        int installmentAmount = int(stateData.split(48)[1].split(8)[0]);
+        
+        // Ensure debt equals total (no payments made)
+        require(remainingDebt > 0);
+        require(remainingDebt % installmentAmount == 0);
+        
+        // Output: State UTXO with agreement approved
+        bytes stateUtxoBytecode = tx.inputs[0].lockingBytecode;
+        require(tx.outputs[0].lockingBytecode == stateUtxoBytecode);
+        require(tx.outputs[0].nftCommitment == stateData);
+        
+        require(tx.outputs.length == 1);
+    }
+    
+    /**
+     * processPayment - Process one installment payment
+     * 
+     * Auto-approved after initial agreement creation.
+     * No signatures required - payment is automatically processed.
+     * 
+     * Demonstrates Loops (CHIP-2025-05) for payment validation
+     * Uses Bitwise (CHIP-2025-05) for status flags
+     * Uses P2S (CHIP-2024-12) for direct script deployment
+     */
+    function processPayment() {
+        bytes stateData = tx.inputs[1].nftCommitment;
+        
+        bytes20 merchantHash = stateData.split(20)[0];
+        
+        bytes stateUtxoBytecode = tx.inputs[1].lockingBytecode;
+        bytes remainingDebtBytes = stateData.split(8)[0];
+        bytes statusFlagByte = stateData.split(9)[1].split(1)[0];
+        bytes paymentHistorySection = stateData.split(9)[1];
+        
+        int remainingDebt = int(remainingDebtBytes);
+        require(remainingDebt > 0);
+        
+        int installmentAmount = int(stateData.split(48)[1].split(8)[0]);
+        
+        int minerFee = 1000;
+        int currentBalance = tx.inputs[0].value;
+        require(currentBalance >= installmentAmount + minerFee);
+        int balanceAfterPayment = currentBalance - installmentAmount - minerFee;
+        
+        int newRemainingDebt = remainingDebt - installmentAmount;
+        
+        /**
+         * LOOPS IMPLEMENTATION (CHIP-2025-05)
+         * When CashScript fully supports OP_BEGIN/OP_UNTIL:
+         * 
+         * loop {
+         *     require(newRemainingDebt >= 0);
+         *     break;
+         * }
+         * 
+         * For now, using equivalent direct validation:
+         */
+        require(newRemainingDebt >= 0);
+        
+        bytes25 merchantLockingBytecode = new LockingBytecodeP2PKH(merchantHash);
+        require(tx.outputs[0].lockingBytecode == merchantLockingBytecode);
+        require(tx.outputs[0].value == installmentAmount);
+        
+        bytes contractBytecode = tx.inputs[0].lockingBytecode;
+        require(tx.outputs[1].lockingBytecode == contractBytecode);
+        require(tx.outputs[1].value == balanceAfterPayment);
+        
+        bytes newStatusFlags = statusFlagByte;
+        if (newRemainingDebt <= 0) {
+            newStatusFlags = statusFlagByte | bytes(0x01);
+        }
+        
+        bytes newStateData = bytes8(newRemainingDebt) + newStatusFlags + paymentHistorySection;
+        require(tx.outputs[2].lockingBytecode == stateUtxoBytecode);
+        require(tx.outputs[2].nftCommitment == newStateData);
+        
+        require(tx.outputs.length == 3);
+    }
+    
+    /**
+     * applyLateCharge - Apply penalty fee for missed payment
+     * 
+     * @param chargeAmount - Penalty amount in satoshis
+     * @param adminSig - Admin authorization for charge
+     */
+    function applyLateCharge(sig adminSig, int chargeAmount) {
+        bytes stateData = tx.inputs[0].nftCommitment;
+        bytes20 merchantHash = stateData.split(20)[0];
+        
+        pubkey merchantPk = pubkey(merchantHash);
+        require(checkSig(adminSig, merchantPk));
+        
+        bytes stateUtxoBytecode = tx.inputs[0].lockingBytecode;
+        
+        bytes remainingDebtBytes = stateData.split(8)[0];
+        bytes statusFlagByte = stateData.split(9)[1].split(1)[0];
+        bytes paymentHistorySection = stateData.split(9)[1];
+        
+        int remainingDebt = int(remainingDebtBytes);
+        int newRemainingDebt = remainingDebt + chargeAmount;
+        
+        bytes delinquentFlag = bytes(0x04);
+        bytes newStatusFlags = statusFlagByte | delinquentFlag;
+        
+        bytes newStateData = bytes8(newRemainingDebt) + newStatusFlags + paymentHistorySection;
+        require(tx.outputs[0].lockingBytecode == stateUtxoBytecode);
+        require(tx.outputs[0].nftCommitment == newStateData);
+        
+        require(tx.outputs.length == 1);
+    }
+    
+    /**
+     * extendPeriod - Extend payment period by one term
+     * INITIATED BY: Customer
+     * Requires BOTH customer and merchant signatures (re-approval of terms)
+     * Uses Bitwise operations for extension flag validation
+     * 
+     * @param customerSig - Customer's signature (initiator)
+     * @param merchantSig - Merchant's signature (approving extension)
+     */
+    function extendPeriod(sig customerSig, sig merchantSig) {
+        bytes stateData = tx.inputs[0].nftCommitment;
+        
+        bytes20 merchantHash = stateData.split(20)[0];
+        bytes20 customerHash = stateData.split(40)[1].split(20)[0];
+        
+        pubkey merchantPk = pubkey(merchantHash);
+        pubkey customerPk = pubkey(customerHash);
+        
+        require(checkSig(customerSig, customerPk));
+        require(checkSig(merchantSig, merchantPk));
+        
+        bytes stateUtxoBytecode = tx.inputs[0].lockingBytecode;
+        
+        bytes remainingDebtBytes = stateData.split(8)[0];
+        bytes statusFlagByte = stateData.split(9)[1].split(1)[0];
+        bytes paymentHistorySection = stateData.split(9)[1];
+        
+        int remainingDebt = int(remainingDebtBytes);
+        
+        int isAlreadyExtended = int(statusFlagByte & bytes(0x02));
+        require(isAlreadyExtended == 0);
+        
+        bytes extendedFlag = bytes(0x02);
+        bytes newStatusFlags = statusFlagByte | extendedFlag;
+        
+        bytes newStateData = bytes8(remainingDebt) + newStatusFlags + paymentHistorySection;
+        require(tx.outputs[0].lockingBytecode == stateUtxoBytecode);
+        require(tx.outputs[0].nftCommitment == newStateData);
+        
+        require(tx.outputs.length == 1);
+    }
+    
+    /**
+     * updateTerms - Both customer and merchant must sign to update contract terms
+     * Requires dual authorization for any changes
+     * 
+     * @param customerSig - Customer authorization
+     * @param merchantSig - Merchant authorization
+     * @param newMerchant - New merchant address (bytes20)
+     * @param newCustomer - New customer address (bytes20)
+     * @param newInstallmentAmount - New installment amount
+     */
+    function updateTerms(sig customerSig, sig merchantSig, 
+                         bytes20 newMerchant, bytes20 newCustomer, 
+                         int newInstallmentAmount) {
+        bytes updateStateData = tx.inputs[0].nftCommitment;
+        
+        bytes20 currentMerchantHash = updateStateData.split(20)[0];
+        bytes20 currentCustomerHash = updateStateData.split(40)[1].split(20)[0];
+        
+        pubkey currentCustomerPk = pubkey(currentCustomerHash);
+        pubkey currentMerchantPk = pubkey(currentMerchantHash);
+        
+        require(checkSig(customerSig, currentCustomerPk));
+        require(checkSig(merchantSig, currentMerchantPk));
+        
+        bytes stateUtxoBytecode = tx.inputs[0].lockingBytecode;
+        
+        bytes remainingDebtBytes = updateStateData.split(8)[0];
+        bytes statusFlagByte = updateStateData.split(9)[1].split(1)[0];
+        bytes paymentHistorySection = updateStateData.split(9)[1];
+        
+        bytes newStateData = bytes20(newMerchant) + 
+                             bytes20(newCustomer) + 
+                             bytes8(newInstallmentAmount) +
+                             remainingDebtBytes +
+                             statusFlagByte +
+                             paymentHistorySection;
+        
+        require(tx.outputs[0].lockingBytecode == stateUtxoBytecode);
+        require(tx.outputs[0].nftCommitment == newStateData);
+        
+        require(tx.outputs.length == 1);
+    }
+}

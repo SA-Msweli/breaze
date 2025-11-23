@@ -1,0 +1,22 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.local
+*.log
+coverage/
+.jest/
+build/
+
+# Workspace-specific ignores
+contracts/node_modules
+contracts/dist
+contracts/build
+contracts/.env
+
+app/node_modules
+app/dist
+app/.next
+app/build
+app/.env

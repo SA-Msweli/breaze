@@ -1,0 +1,37 @@
+{
+  "name": "@breaze/contracts",
+  "version": "1.0.0",
+  "description": "Breaze BNPL smart contracts on Bitcoin Cash",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "npm run compile:contracts",
+    "compile:contracts": "npm run ensure:dist && cashc src/contracts/BreazeInstallmentPayment.cash > dist/BreazeInstallmentPayment.json",
+    "ensure:dist": "node -e \"require('fs').mkdirSync('dist', {recursive: true})\"",
+    "fund": "node fund.js",
+    "test": "npm run compile:contracts && node test-contract.js && node test-transaction.js",
+    "dev": "ts-node src/sdk/index.ts",
+    "publish:public": "npm publish --access public"
+  },
+  "keywords": [
+    "bitcoin-cash",
+    "smart-contract",
+    "bnpl",
+    "cashscript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.10.0",
+    "cashc": "0.13.0-next.1",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "cashscript": "^0.13.0-next.1",
+    "mainnet-js": "^2.7.31"
+  }
+}

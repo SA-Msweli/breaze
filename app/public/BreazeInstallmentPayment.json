@@ -1,0 +1,216 @@
+{
+  "contractName": "BreazeInstallmentPayment",
+  "constructorInputs": [],
+  "abi": [
+    {
+      "name": "createAgreement",
+      "inputs": [
+        {
+          "name": "customerSig",
+          "type": "sig"
+        },
+        {
+          "name": "merchantSig",
+          "type": "sig"
+        }
+      ]
+    },
+    {
+      "name": "processPayment",
+      "inputs": []
+    },
+    {
+      "name": "applyLateCharge",
+      "inputs": [
+        {
+          "name": "adminSig",
+          "type": "sig"
+        },
+        {
+          "name": "chargeAmount",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "extendPeriod",
+      "inputs": [
+        {
+          "name": "customerSig",
+          "type": "sig"
+        },
+        {
+          "name": "merchantSig",
+          "type": "sig"
+        }
+      ]
+    },
+    {
+      "name": "updateTerms",
+      "inputs": [
+        {
+          "name": "customerSig",
+          "type": "sig"
+        },
+        {
+          "name": "merchantSig",
+          "type": "sig"
+        },
+        {
+          "name": "newMerchant",
+          "type": "bytes20"
+        },
+        {
+          "name": "newCustomer",
+          "type": "bytes20"
+        },
+        {
+          "name": "newInstallmentAmount",
+          "type": "int"
+        }
+      ]
+    }
+  ],
+  "bytecode": "OP_DUP OP_0 OP_NUMEQUAL OP_IF OP_0 OP_UTXOTOKENCOMMITMENT OP_DUP 14 OP_SPLIT OP_DROP OP_OVER 28 OP_SPLIT OP_NIP 14 OP_SPLIT OP_DROP OP_4 OP_ROLL OP_SWAP OP_CHECKSIGVERIFY OP_3 OP_ROLL OP_SWAP OP_CHECKSIGVERIFY OP_DUP OP_8 OP_SPLIT OP_DROP OP_BIN2NUM OP_OVER 30 OP_SPLIT OP_NIP OP_8 OP_SPLIT OP_DROP OP_BIN2NUM OP_OVER OP_0 OP_GREATERTHAN OP_VERIFY OP_MOD OP_0 OP_NUMEQUALVERIFY OP_0 OP_UTXOBYTECODE OP_0 OP_OUTPUTBYTECODE OP_EQUALVERIFY OP_0 OP_OUTPUTTOKENCOMMITMENT OP_EQUALVERIFY OP_TXOUTPUTCOUNT OP_1 OP_NUMEQUAL OP_NIP OP_ELSE OP_DUP OP_1 OP_NUMEQUAL OP_IF OP_1 OP_UTXOTOKENCOMMITMENT OP_DUP 14 OP_SPLIT OP_DROP OP_1 OP_UTXOBYTECODE OP_2 OP_PICK OP_8 OP_SPLIT OP_DROP OP_3 OP_PICK OP_9 OP_SPLIT OP_NIP OP_1 OP_SPLIT OP_DROP OP_4 OP_PICK OP_9 OP_SPLIT OP_NIP OP_ROT OP_BIN2NUM OP_DUP OP_0 OP_GREATERTHAN OP_VERIFY OP_5 OP_ROLL 30 OP_SPLIT OP_NIP OP_8 OP_SPLIT OP_DROP OP_BIN2NUM e803 OP_0 OP_UTXOVALUE OP_DUP OP_2OVER OP_ADD OP_GREATERTHANOREQUAL OP_VERIFY OP_2 OP_PICK OP_SUB OP_SWAP OP_SUB OP_ROT OP_2 OP_PICK OP_SUB OP_DUP OP_0 OP_GREATERTHANOREQUAL OP_VERIFY 76a914 OP_7 OP_ROLL OP_CAT 88ac OP_CAT OP_0 OP_OUTPUTBYTECODE OP_EQUALVERIFY OP_0 OP_OUTPUTVALUE OP_3 OP_ROLL OP_NUMEQUALVERIFY OP_0 OP_UTXOBYTECODE OP_1 OP_OUTPUTBYTECODE OP_EQUALVERIFY OP_1 OP_OUTPUTVALUE OP_ROT OP_NUMEQUALVERIFY OP_2 OP_PICK OP_OVER OP_0 OP_LESSTHANOREQUAL OP_IF OP_3 OP_PICK OP_1 OP_OR OP_NIP OP_ENDIF OP_SWAP OP_8 OP_NUM2BIN OP_SWAP OP_CAT OP_SWAP OP_CAT OP_2 OP_OUTPUTBYTECODE OP_3 OP_ROLL OP_EQUALVERIFY OP_2 OP_OUTPUTTOKENCOMMITMENT OP_EQUALVERIFY OP_TXOUTPUTCOUNT OP_3 OP_NUMEQUAL OP_NIP OP_NIP OP_ELSE OP_DUP OP_2 OP_NUMEQUAL OP_IF OP_0 OP_UTXOTOKENCOMMITMENT OP_DUP 14 OP_SPLIT OP_DROP OP_3 OP_ROLL OP_SWAP OP_CHECKSIGVERIFY OP_0 OP_UTXOBYTECODE OP_OVER OP_8 OP_SPLIT OP_DROP OP_2 OP_PICK OP_9 OP_SPLIT OP_NIP OP_1 OP_SPLIT OP_DROP OP_3 OP_ROLL OP_9 OP_SPLIT OP_NIP OP_ROT OP_BIN2NUM OP_5 OP_ROLL OP_ADD OP_4 OP_3 OP_ROLL OP_OR OP_SWAP OP_8 OP_NUM2BIN OP_SWAP OP_CAT OP_SWAP OP_CAT OP_0 OP_OUTPUTBYTECODE OP_ROT OP_EQUALVERIFY OP_0 OP_OUTPUTTOKENCOMMITMENT OP_EQUALVERIFY OP_TXOUTPUTCOUNT OP_1 OP_NUMEQUAL OP_NIP OP_ELSE OP_DUP OP_3 OP_NUMEQUAL OP_IF OP_0 OP_UTXOTOKENCOMMITMENT OP_DUP 14 OP_SPLIT OP_DROP OP_OVER 28 OP_SPLIT OP_NIP 14 OP_SPLIT OP_DROP OP_4 OP_ROLL OP_SWAP OP_CHECKSIGVERIFY OP_3 OP_ROLL OP_SWAP OP_CHECKSIGVERIFY OP_0 OP_UTXOBYTECODE OP_OVER OP_8 OP_SPLIT OP_DROP OP_2 OP_PICK OP_9 OP_SPLIT OP_NIP OP_1 OP_SPLIT OP_DROP OP_3 OP_ROLL OP_9 OP_SPLIT OP_NIP OP_ROT OP_BIN2NUM OP_2 OP_PICK OP_2 OP_AND OP_BIN2NUM OP_0 OP_NUMEQUALVERIFY OP_2 OP_3 OP_ROLL OP_OR OP_SWAP OP_8 OP_NUM2BIN OP_SWAP OP_CAT OP_SWAP OP_CAT OP_0 OP_OUTPUTBYTECODE OP_ROT OP_EQUALVERIFY OP_0 OP_OUTPUTTOKENCOMMITMENT OP_EQUALVERIFY OP_TXOUTPUTCOUNT OP_1 OP_NUMEQUAL OP_NIP OP_ELSE OP_4 OP_NUMEQUALVERIFY OP_0 OP_UTXOTOKENCOMMITMENT OP_DUP 14 OP_SPLIT OP_DROP OP_OVER 28 OP_SPLIT OP_NIP 14 OP_SPLIT OP_DROP OP_SWAP OP_3 OP_ROLL OP_ROT OP_CHECKSIGVERIFY OP_ROT OP_SWAP OP_CHECKSIGVERIFY OP_0 OP_UTXOBYTECODE OP_OVER OP_8 OP_SPLIT OP_DROP OP_2 OP_PICK OP_9 OP_SPLIT OP_NIP OP_1 OP_SPLIT OP_DROP OP_3 OP_ROLL OP_9 OP_SPLIT OP_NIP OP_2ROT OP_SWAP OP_CAT OP_5 OP_ROLL OP_8 OP_NUM2BIN OP_CAT OP_3 OP_ROLL OP_CAT OP_ROT OP_CAT OP_SWAP OP_CAT OP_0 OP_OUTPUTBYTECODE OP_ROT OP_EQUALVERIFY OP_0 OP_OUTPUTTOKENCOMMITMENT OP_EQUALVERIFY OP_TXOUTPUTCOUNT OP_1 OP_NUMEQUAL OP_ENDIF OP_ENDIF OP_ENDIF OP_ENDIF",
+  "source": "pragma cashscript ^0.13.0;\r\n\r\n/**\r\n * BreazeInstallmentPayment - BNPL Smart Covenant Contract\r\n * \r\n * A Buy-Now-Pay-Later contract that enforces installment payments\r\n * using Bitcoin Cash covenants and introspection.\r\n * \r\n * Key Features:\r\n * - Enforces fixed installment schedule\r\n * - Tracks payment progress with status flags in NFT commitment\r\n * - Uses Bitwise operations for status flags (complete, extended, delinquent)\r\n * - Uses Loops to validate extension eligibility\r\n * - Supports period extension when customer chooses to extend\r\n * - Applies late charges with delinquent flag marking\r\n * - P2S compatible for safe deployment\r\n * \r\n * CHIP Integration:\r\n * - Bitwise (CHIP-2025-05): OP_AND, OP_OR for efficient flag operations\r\n * - P2S (CHIP-2024-12): Direct script deployment with 128-byte NFT commitment\r\n * - Loops (CHIP-2025-05): Backend validation for extension count limits\r\n * \r\n * State Structure (NFT Commitment - 128 bytes):\r\n * - Bytes 0-7: Remaining debt (int64)\r\n * - Byte 8: Status flags (bitwise)\r\n *   - 0x01 = Payment complete\r\n *   - 0x02 = Extended\r\n *   - 0x04 = Delinquent\r\n * - Bytes 9+: Payment history (future extensibility)\r\n */\r\n\r\ncontract BreazeInstallmentPayment() {\r\n    /**\r\n     * createAgreement - Initialize agreement with dual signatures\r\n     * INITIATED BY: Merchant\r\n     * Requires BOTH merchant and customer to sign, approving the terms.\r\n     * After this, payments are auto-approved via processPayment().\r\n     * \r\n     * @param merchantSig - Merchant's signature (initiator)\r\n     * @param customerSig - Customer's signature (approving terms)\r\n     */\r\n    function createAgreement(sig customerSig, sig merchantSig) {\r\n        bytes stateData = tx.inputs[0].nftCommitment;\r\n        \r\n        bytes20 merchantHash = stateData.split(20)[0];\r\n        bytes20 customerHash = stateData.split(40)[1].split(20)[0];\r\n        \r\n        pubkey merchantPk = pubkey(merchantHash);\r\n        pubkey customerPk = pubkey(customerHash);\r\n        \r\n        require(checkSig(customerSig, customerPk));\r\n        require(checkSig(merchantSig, merchantPk));\r\n        \r\n        // Verify this is initial creation (no payments made yet)\r\n        bytes remainingDebtBytes = stateData.split(8)[0];\r\n        int remainingDebt = int(remainingDebtBytes);\r\n        \r\n        int installmentAmount = int(stateData.split(48)[1].split(8)[0]);\r\n        \r\n        // Ensure debt equals total (no payments made)\r\n        require(remainingDebt > 0);\r\n        require(remainingDebt % installmentAmount == 0);\r\n        \r\n        // Output: State UTXO with agreement approved\r\n        bytes stateUtxoBytecode = tx.inputs[0].lockingBytecode;\r\n        require(tx.outputs[0].lockingBytecode == stateUtxoBytecode);\r\n        require(tx.outputs[0].nftCommitment == stateData);\r\n        \r\n        require(tx.outputs.length == 1);\r\n    }\r\n    \r\n    /**\r\n     * processPayment - Process one installment payment\r\n     * \r\n     * Auto-approved after initial agreement creation.\r\n     * No signatures required - payment is automatically processed.\r\n     * \r\n     * Demonstrates Loops (CHIP-2025-05) for payment validation\r\n     * Uses Bitwise (CHIP-2025-05) for status flags\r\n     * Uses P2S (CHIP-2024-12) for direct script deployment\r\n     */\r\n    function processPayment() {\r\n        bytes stateData = tx.inputs[1].nftCommitment;\r\n        \r\n        bytes20 merchantHash = stateData.split(20)[0];\r\n        \r\n        bytes stateUtxoBytecode = tx.inputs[1].lockingBytecode;\r\n        bytes remainingDebtBytes = stateData.split(8)[0];\r\n        bytes statusFlagByte = stateData.split(9)[1].split(1)[0];\r\n        bytes paymentHistorySection = stateData.split(9)[1];\r\n        \r\n        int remainingDebt = int(remainingDebtBytes);\r\n        require(remainingDebt > 0);\r\n        \r\n        int installmentAmount = int(stateData.split(48)[1].split(8)[0]);\r\n        \r\n        int minerFee = 1000;\r\n        int currentBalance = tx.inputs[0].value;\r\n        require(currentBalance >= installmentAmount + minerFee);\r\n        int balanceAfterPayment = currentBalance - installmentAmount - minerFee;\r\n        \r\n        int newRemainingDebt = remainingDebt - installmentAmount;\r\n        \r\n        /**\r\n         * LOOPS IMPLEMENTATION (CHIP-2025-05)\r\n         * When CashScript fully supports OP_BEGIN/OP_UNTIL:\r\n         * \r\n         * loop {\r\n         *     require(newRemainingDebt >= 0);\r\n         *     break;\r\n         * }\r\n         * \r\n         * For now, using equivalent direct validation:\r\n         */\r\n        require(newRemainingDebt >= 0);\r\n        \r\n        bytes25 merchantLockingBytecode = new LockingBytecodeP2PKH(merchantHash);\r\n        require(tx.outputs[0].lockingBytecode == merchantLockingBytecode);\r\n        require(tx.outputs[0].value == installmentAmount);\r\n        \r\n        bytes contractBytecode = tx.inputs[0].lockingBytecode;\r\n        require(tx.outputs[1].lockingBytecode == contractBytecode);\r\n        require(tx.outputs[1].value == balanceAfterPayment);\r\n        \r\n        bytes newStatusFlags = statusFlagByte;\r\n        if (newRemainingDebt <= 0) {\r\n            newStatusFlags = statusFlagByte | bytes(0x01);\r\n        }\r\n        \r\n        bytes newStateData = bytes8(newRemainingDebt) + newStatusFlags + paymentHistorySection;\r\n        require(tx.outputs[2].lockingBytecode == stateUtxoBytecode);\r\n        require(tx.outputs[2].nftCommitment == newStateData);\r\n        \r\n        require(tx.outputs.length == 3);\r\n    }\r\n    \r\n    /**\r\n     * applyLateCharge - Apply penalty fee for missed payment\r\n     * \r\n     * @param chargeAmount - Penalty amount in satoshis\r\n     * @param adminSig - Admin authorization for charge\r\n     */\r\n    function applyLateCharge(sig adminSig, int chargeAmount) {\r\n        bytes stateData = tx.inputs[0].nftCommitment;\r\n        bytes20 merchantHash = stateData.split(20)[0];\r\n        \r\n        pubkey merchantPk = pubkey(merchantHash);\r\n        require(checkSig(adminSig, merchantPk));\r\n        \r\n        bytes stateUtxoBytecode = tx.inputs[0].lockingBytecode;\r\n        \r\n        bytes remainingDebtBytes = stateData.split(8)[0];\r\n        bytes statusFlagByte = stateData.split(9)[1].split(1)[0];\r\n        bytes paymentHistorySection = stateData.split(9)[1];\r\n        \r\n        int remainingDebt = int(remainingDebtBytes);\r\n        int newRemainingDebt = remainingDebt + chargeAmount;\r\n        \r\n        bytes delinquentFlag = bytes(0x04);\r\n        bytes newStatusFlags = statusFlagByte | delinquentFlag;\r\n        \r\n        bytes newStateData = bytes8(newRemainingDebt) + newStatusFlags + paymentHistorySection;\r\n        require(tx.outputs[0].lockingBytecode == stateUtxoBytecode);\r\n        require(tx.outputs[0].nftCommitment == newStateData);\r\n        \r\n        require(tx.outputs.length == 1);\r\n    }\r\n    \r\n    /**\r\n     * extendPeriod - Extend payment period by one term\r\n     * INITIATED BY: Customer\r\n     * Requires BOTH customer and merchant signatures (re-approval of terms)\r\n     * Uses Bitwise operations for extension flag validation\r\n     * \r\n     * @param customerSig - Customer's signature (initiator)\r\n     * @param merchantSig - Merchant's signature (approving extension)\r\n     */\r\n    function extendPeriod(sig customerSig, sig merchantSig) {\r\n        bytes stateData = tx.inputs[0].nftCommitment;\r\n        \r\n        bytes20 merchantHash = stateData.split(20)[0];\r\n        bytes20 customerHash = stateData.split(40)[1].split(20)[0];\r\n        \r\n        pubkey merchantPk = pubkey(merchantHash);\r\n        pubkey customerPk = pubkey(customerHash);\r\n        \r\n        require(checkSig(customerSig, customerPk));\r\n        require(checkSig(merchantSig, merchantPk));\r\n        \r\n        bytes stateUtxoBytecode = tx.inputs[0].lockingBytecode;\r\n        \r\n        bytes remainingDebtBytes = stateData.split(8)[0];\r\n        bytes statusFlagByte = stateData.split(9)[1].split(1)[0];\r\n        bytes paymentHistorySection = stateData.split(9)[1];\r\n        \r\n        int remainingDebt = int(remainingDebtBytes);\r\n        \r\n        int isAlreadyExtended = int(statusFlagByte & bytes(0x02));\r\n        require(isAlreadyExtended == 0);\r\n        \r\n        bytes extendedFlag = bytes(0x02);\r\n        bytes newStatusFlags = statusFlagByte | extendedFlag;\r\n        \r\n        bytes newStateData = bytes8(remainingDebt) + newStatusFlags + paymentHistorySection;\r\n        require(tx.outputs[0].lockingBytecode == stateUtxoBytecode);\r\n        require(tx.outputs[0].nftCommitment == newStateData);\r\n        \r\n        require(tx.outputs.length == 1);\r\n    }\r\n    \r\n    /**\r\n     * updateTerms - Both customer and merchant must sign to update contract terms\r\n     * Requires dual authorization for any changes\r\n     * \r\n     * @param customerSig - Customer authorization\r\n     * @param merchantSig - Merchant authorization\r\n     * @param newMerchant - New merchant address (bytes20)\r\n     * @param newCustomer - New customer address (bytes20)\r\n     * @param newInstallmentAmount - New installment amount\r\n     */\r\n    function updateTerms(sig customerSig, sig merchantSig, \r\n                         bytes20 newMerchant, bytes20 newCustomer, \r\n                         int newInstallmentAmount) {\r\n        bytes updateStateData = tx.inputs[0].nftCommitment;\r\n        \r\n        bytes20 currentMerchantHash = updateStateData.split(20)[0];\r\n        bytes20 currentCustomerHash = updateStateData.split(40)[1].split(20)[0];\r\n        \r\n        pubkey currentCustomerPk = pubkey(currentCustomerHash);\r\n        pubkey currentMerchantPk = pubkey(currentMerchantHash);\r\n        \r\n        require(checkSig(customerSig, currentCustomerPk));\r\n        require(checkSig(merchantSig, currentMerchantPk));\r\n        \r\n        bytes stateUtxoBytecode = tx.inputs[0].lockingBytecode;\r\n        \r\n        bytes remainingDebtBytes = updateStateData.split(8)[0];\r\n        bytes statusFlagByte = updateStateData.split(9)[1].split(1)[0];\r\n        bytes paymentHistorySection = updateStateData.split(9)[1];\r\n        \r\n        bytes newStateData = bytes20(newMerchant) + \r\n                             bytes20(newCustomer) + \r\n                             bytes8(newInstallmentAmount) +\r\n                             remainingDebtBytes +\r\n                             statusFlagByte +\r\n                             paymentHistorySection;\r\n        \r\n        require(tx.outputs[0].lockingBytecode == stateUtxoBytecode);\r\n        require(tx.outputs[0].nftCommitment == newStateData);\r\n        \r\n        require(tx.outputs.length == 1);\r\n    }\r\n}\r\n",
+  "debug": {
+    "bytecode": "76009c6300cf7601147f757801287f7701147f75547a7cad537a7cad76587f75817801307f77587f75817800a06997009d00c700cd8800d288c4519c776776519c6351cf7601147f7551c75279587f755379597f77517f755479597f777b817600a069557a01307f77587f758102e80300c6767093a2695279947c947b5279947600a2690376a914577a7e0288ac7e00cd8800cc537a9d00c751cd8851cc7b9d52797800a1635379518577687c58807c7e7c7e52cd537a8852d288c4539c77776776529c6300cf7601147f75537a7cad00c778587f755279597f77517f75537a597f777b81557a9354537a857c58807c7e7c7e00cd7b8800d288c4519c776776539c6300cf7601147f757801287f7701147f75547a7cad537a7cad00c778587f755279597f77517f75537a597f777b815279528481009d52537a857c58807c7e7c7e00cd7b8800d288c4519c7767549d00cf7601147f757801287f7701147f757c537a7bad7b7cad00c778587f755279597f77517f75537a597f77717c7e557a58807e537a7e7b7e7c7e00cd7b8800d288c4519c68686868",
+    "sourceMap": "42:4:70:5;;;;43:36:43:37;:26::52:1;45:31:45:40:0;:47::49;:31::50:1;:::53;46::46:40:0;:47::49;:31::50:1;:::53;:60::62:0;:31::63:1;:::66;51:25:51:36:0;;:38::48;:8::51:1;52:25:52:36:0;;:38::48;:8::51:1;55:35:55:44:0;:51::52;:35::53:1;:::56;56:28:56:51;58:36:58:45:0;:52::54;:36::55:1;:::58;:65::66:0;:36::67:1;:::70;:32::71;61:16:61:29:0;:32::33;:16:::1;:8::35;62:16:62:49;:53::54:0;:8::56:1;65:44:65:45:0;:34::62:1;66:27:66:28:0;:16::45:1;:8::68;67:27:67:28:0;:16::43:1;:8::58;69:16:69:33:0;:37::38;:8::40:1;42:4:70:5;;82::135::0;;;;83:36:83:37;:26::52:1;85:31:85:40:0;:47::49;:31::50:1;:::53;87:44:87:45:0;:34::62:1;88:35:88:44:0;;:51::52;:35::53:1;:::56;89:31:89:40:0;;:47::48;:31::49:1;:::52;:59::60:0;:31::61:1;:::64;90:38:90:47:0;;:54::55;:38::56:1;:::59;92:32:92:50:0;:28::51:1;93:16:93:29:0;:32::33;:16:::1;:8::35;95:36:95:45:0;;:52::54;:36::55:1;:::58;:65::66:0;:36::67:1;:::70;:32::71;97:23:97:27:0;98:39:98:40;:29::47:1;99:16:99:30:0;:34::62;::::1;:16;:8::64;100:51:100:68:0;;:34:::1;:71::79:0;:34:::1;102:31:102:44:0;:47::64;;:31:::1;115:16:115:32:0;:36::37;:16:::1;:8::39;117:42:117:80:0;:67::79;;:42::80:1;;;118:27:118:28:0;:16::45:1;:8::74;119:27:119:28:0;:16::35:1;:39::56:0;;:8::58:1;121:43:121:44:0;:33::61:1;122:27:122:28:0;:16::45:1;:8::67;123:27:123:28:0;:16::35:1;:39::58:0;:8::60:1;125:31:125:45:0;;126:12:126:28;:32::33;:12:::1;:35:128:9:0;127:29:127:43;;:52::56;:29::57:1;:12::58;126:35:128:9;130:36:130:52:0;:29::53:1;;:56::70:0;:29:::1;:73::94:0;:29:::1;131:27:131:28:0;:16::45:1;:49::66:0;;:8::68:1;132:27:132:28:0;:16::43:1;:8::61;134:16:134:33:0;:37::38;:8::40:1;82:4:135:5;;;143::167::0;;;;144:36:144:37;:26::52:1;145:31:145:40:0;:47::49;:31::50:1;:::53;148:25:148:33:0;;:35::45;:8::48:1;150:44:150:45:0;:34::62:1;152:35:152:44:0;:51::52;:35::53:1;:::56;153:31:153:40:0;;:47::48;:31::49:1;:::52;:59::60:0;:31::61:1;:::64;154:38:154:47:0;;:54::55;:38::56:1;:::59;156:32:156:50:0;:28::51:1;157:47:157:59:0;;:31:::1;159:37:159:41:0;160:31:160:45;;:::62:1;162:36:162:52:0;:29::53:1;;:56::70:0;:29:::1;:73::94:0;:29:::1;163:27:163:28:0;:16::45:1;:49::66:0;:8::68:1;164:27:164:28:0;:16::43:1;:8::61;166:16:166:33:0;:37::38;:8::40:1;143:4:167:5;;178::209::0;;;;179:36:179:37;:26::52:1;181:31:181:40:0;:47::49;:31::50:1;:::53;182::182:40:0;:47::49;:31::50:1;:::53;:60::62:0;:31::63:1;:::66;187:25:187:36:0;;:38::48;:8::51:1;188:25:188:36:0;;:38::48;:8::51:1;190:44:190:45:0;:34::62:1;192:35:192:44:0;:51::52;:35::53:1;:::56;193:31:193:40:0;;:47::48;:31::49:1;:::52;:59::60:0;:31::61:1;:::64;194:38:194:47:0;;:54::55;:38::56:1;:::59;196:32:196:50:0;:28::51:1;198:36:198:50:0;;:59::63;:36::64:1;:32::65;199:37:199:38:0;:8::40:1;201:35:201:39:0;202:31:202:45;;:::60:1;204:36:204:49:0;:29::50:1;;:53::67:0;:29:::1;:70::91:0;:29:::1;205:27:205:28:0;:16::45:1;:49::66:0;:8::68:1;206:27:206:28:0;:16::43:1;:8::61;208:16:208:33:0;:37::38;:8::40:1;178:4:209:5;;221::252::0;;224:42:224:43;:32::58:1;226:38:226:53:0;:60::62;:38::63:1;:::66;227::227:53:0;:60::62;:38::63:1;:::66;:73::75:0;:38::76:1;:::79;230:42:230:61:0;232:25:232:36;;:38::55;:8::58:1;233:25:233:36:0;:38::55;:8::58:1;235:44:235:45:0;:34::62:1;237:35:237:50:0;:57::58;:35::59:1;:::62;238:31:238:46:0;;:53::54;:31::55:1;:::58;:65::66:0;:31::67:1;:::70;239:38:239:53:0;;:60::61;:38::62:1;:::65;241:37:242:48:0;;:29::49:1;243:36:243:56:0;;:29::57:1;;241;244::244:47:0;;241::::1;245::245:43:0;241::::1;246::246:50:0;241::::1;248:27:248:28:0;:16::45:1;:49::66:0;:8::68:1;249:27:249:28:0;:16::43:1;:8::61;251:16:251:33:0;:37::38;:8::40:1;32:0:253:1;;;",
+    "logs": [],
+    "requires": [
+      {
+        "ip": 20,
+        "line": 51
+      },
+      {
+        "ip": 24,
+        "line": 52
+      },
+      {
+        "ip": 41,
+        "line": 61
+      },
+      {
+        "ip": 44,
+        "line": 62
+      },
+      {
+        "ip": 49,
+        "line": 66
+      },
+      {
+        "ip": 52,
+        "line": 67
+      },
+      {
+        "ip": 56,
+        "line": 69
+      },
+      {
+        "ip": 93,
+        "line": 93
+      },
+      {
+        "ip": 110,
+        "line": 99
+      },
+      {
+        "ip": 123,
+        "line": 115
+      },
+      {
+        "ip": 132,
+        "line": 118
+      },
+      {
+        "ip": 137,
+        "line": 119
+      },
+      {
+        "ip": 142,
+        "line": 122
+      },
+      {
+        "ip": 146,
+        "line": 123
+      },
+      {
+        "ip": 170,
+        "line": 131
+      },
+      {
+        "ip": 173,
+        "line": 132
+      },
+      {
+        "ip": 177,
+        "line": 134
+      },
+      {
+        "ip": 193,
+        "line": 148
+      },
+      {
+        "ip": 232,
+        "line": 163
+      },
+      {
+        "ip": 235,
+        "line": 164
+      },
+      {
+        "ip": 239,
+        "line": 166
+      },
+      {
+        "ip": 261,
+        "line": 187
+      },
+      {
+        "ip": 265,
+        "line": 188
+      },
+      {
+        "ip": 293,
+        "line": 199
+      },
+      {
+        "ip": 308,
+        "line": 205
+      },
+      {
+        "ip": 311,
+        "line": 206
+      },
+      {
+        "ip": 315,
+        "line": 208
+      },
+      {
+        "ip": 336,
+        "line": 232
+      },
+      {
+        "ip": 339,
+        "line": 233
+      },
+      {
+        "ip": 377,
+        "line": 248
+      },
+      {
+        "ip": 380,
+        "line": 249
+      },
+      {
+        "ip": 384,
+        "line": 251
+      }
+    ]
+  },
+  "compiler": {
+    "name": "cashc",
+    "version": "0.13.0-next.1"
+  },
+  "updatedAt": "2025-11-23T09:35:19.475Z"
+}

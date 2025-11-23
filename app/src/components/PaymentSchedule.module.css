@@ -1,0 +1,209 @@
+.container {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.summaryText {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.percentage {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #3b82f6;
+}
+
+.progressBar {
+  width: 100%;
+  height: 0.75rem;
+  background-color: #e5e7eb;
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+  transition: width 0.3s ease;
+}
+
+.paymentList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.paymentItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 6px;
+  border: 1px solid;
+  transition: all 0.2s ease;
+}
+
+.paymentItem.completed {
+  background-color: #d1fae5;
+  border-color: #6ee7b7;
+}
+
+.paymentItem.pending {
+  background-color: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.paymentItem.overdue {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.paymentNumber {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6b7280;
+  min-width: 3rem;
+}
+
+.paymentAmount {
+  font-size: 0.875rem;
+  font-family: monospace;
+  color: #1a1a1a;
+}
+
+.paymentStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.statusIcon {
+  font-size: 1rem;
+}
+
+.completed .statusIcon {
+  color: #059669;
+}
+
+.pending .statusIcon {
+  color: #9ca3af;
+}
+
+.overdue .statusIcon {
+  color: #dc2626;
+}
+
+.statusText {
+  color: inherit;
+}
+
+.completed .statusText {
+  color: #065f46;
+}
+
+.pending .statusText {
+  color: #6b7280;
+}
+
+.overdue .statusText {
+  color: #991b1b;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footerItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.footerLabel {
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footerValue {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  font-family: monospace;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1.5rem;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .title {
+    font-size: 1.125rem;
+  }
+
+  .summary {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .paymentItem {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .paymentNumber {
+    min-width: auto;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footerItem {
+    width: 100%;
+  }
+}
